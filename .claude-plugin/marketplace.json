@@ -1,0 +1,12 @@
+{
+  "name": "chaos-crew",
+  "description": "Chaos testing skills for Android developers.",
+  "owner": { "name": "Kaustubh Deshmukh" },
+  "plugins": [
+    {
+      "name": "chaos-crew",
+      "source": "./",
+      "description": "Chaos testing for Android apps: finds screens that lose their state after process death."
+    }
+  ]
+}
