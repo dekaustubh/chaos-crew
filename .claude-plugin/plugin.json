@@ -1,7 +1,7 @@
 {
   "name": "chaos-crew",
   "description": "Chaos testing for Android apps: finds screens that lose their state after process death.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "Kaustubh Deshmukh" },
   "repository": "https://github.com/dekaustubh/chaos-crew",
   "license": "MIT",

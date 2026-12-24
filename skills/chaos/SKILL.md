@@ -27,11 +27,18 @@ If no screen is named, ask which one to test.
 2. Find the applicationId in the Gradle files, including any debug suffix or
    flavor.
 3. Install the debug build (usually `./gradlew installDebug`) and open the app.
-4. Navigate to the screen. Read the UI with
-   `adb shell uiautomator dump /sdcard/ui.xml` and `adb shell cat /sdcard/ui.xml`.
-   Tap and type with `adb shell input`.
+4. Navigate to the screen. Read the UI with this script, which prints one short
+   line per element with the coordinates to tap:
+
+   ```
+   bash "${CLAUDE_SKILL_DIR}/scripts/dump-ui.sh" [SERIAL]
+   ```
+
+   Do not print the raw `uiautomator` XML; it is far longer. Tap and type with
+   `adb shell input`. `empty` marks a text field with nothing in it.
 5. Change everything a user could change: text, selections, tabs, scroll
-   position, open dialogs. Dump the UI again and record it as BEFORE.
+   position, open dialogs. Then save the screen as BEFORE by adding
+   `> /tmp/chaos-before.txt` to the script above, and read that file once.
 6. Kill the process and reopen the app:
 
    ```
@@ -40,9 +47,15 @@ If no screen is named, ask which one to test.
 
    A non-zero exit means the test did not happen. Read the message, fix the
    cause and repeat from step 4. Never report a pass from a failed run.
-7. Dump the UI again and record it as AFTER. Check
+7. Save the screen as AFTER in `/tmp/chaos-after.txt` the same way. Check
    `adb logcat -d -b crash` for a new crash in this app.
-8. Compare BEFORE and AFTER. Read the screen's code to explain each difference.
+8. Run `diff /tmp/chaos-before.txt /tmp/chaos-after.txt`. Ignore changes in
+   focus and small shifts in position. If the app reopened on another screen,
+   report that as lost navigation state. Read the screen's code to explain each
+   remaining difference.
+
+If `dump-ui.sh` fails, read its message. Never treat a failed or empty dump as
+a result.
 
 ## Report
 
